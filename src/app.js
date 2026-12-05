@@ -15,21 +15,30 @@ export function createApp() {
 
   app.set("trust proxy", 1);
 
-  app.use(
-    cors({
-      origin(origin, callback) {
-        if (!origin || env.clientUrls.includes("*") || env.clientUrls.includes(origin)) {
-          return callback(null, true);
-        }
-        return callback(null, false);
-      },
-      credentials: true,
-    })
-  );
+  const corsOptions = {
+    origin(origin, callback) {
+      if (!origin || env.clientUrls.includes("*") || env.clientUrls.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
+    credentials: true,
+  };
+
+  app.use(cors(corsOptions));
+  app.options("*", cors(corsOptions));
 
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
   app.use(cookieParser());
+
+  app.get("/", (_req, res) => {
+    res.status(200).json({
+      status: "ok",
+      message: "Library Management System API is running.",
+      health: "/api/health",
+    });
+  });
 
   app.use("/api", apiRouter);
 
