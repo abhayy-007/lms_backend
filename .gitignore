@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Environment variables & secrets
+.env
+.env.*
+*.env
+!.env.example
+application.properties
+*.properties
+!*.properties.example
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+credentials*.json
+service-account*.json
+
+# Deployment platform local directories
+.vercel/
+
+# Test coverage & logs
+coverage/
+*.log
+npm-debug.log*
+
+# Editors & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
